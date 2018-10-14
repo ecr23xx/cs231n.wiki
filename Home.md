@@ -7,3 +7,5 @@ When I'm doing another project that based on [yolov3.pytorch](https://github.com
 In general, I will finish every part of this assignments (again), and writing down what I learnt in such a learning process. If you want to catch up with the latest updates, please click "**Subscribe**" in the right. Updates in this issue will be sent to your GitHub Notification Center.
 
 ## Contents
+
+1. [Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier)
