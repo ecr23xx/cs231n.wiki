@@ -24,3 +24,19 @@ For example, in 5-fold cross-validation, we would split the training data into 5
 * [Nearest Neighbor Classifier](http://cs231n.github.io/classification/) from Stanford CS231n course notes
 * [Discussions about L1 distance](https://www.reddit.com/r/cs231n/comments/8yntcj/c231n_2018_assignment_1_inline_question_2_help/) on Reddit
 * [Rotational Invariance](https://en.wikipedia.org/wiki/Rotational_invariance) on Wikipedia
+
+## Multi-class Support Vector Machine
+
+### 
+
+## Softmax
+
+### Cross-Entropy
+
+* Information: `I(x) = log(1/p(x))`. The more possible is something, the less information it contains
+* Entropy: `E(x) = sum(p(x) * I(x))`. The randomness of a system. The entropy is large if many impossible things happen, which indicates this system is random.
+* Cross Entropy: `H(p,q) = sum(p * I(q))`. It measures how can prediction distribution `q` fits in ground truth distribution `p`. If `p` and `q` is the same, then cross entropy is minimum.
+
+### References
+
+* [如何通俗的解释交叉熵与相对熵？](https://www.zhihu.com/question/41252833/answer/108777563) from Zhihu.com, by Noriko Oshima
