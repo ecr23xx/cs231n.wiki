@@ -1,4 +1,24 @@
-## kNN classifier
+## Table Of Contents
+
+* [kNN Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#knn-classifier)
+    * [Decision boundary](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#decision-boundary)
+    * [L1 v.s. L2](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#l1-vs-l2)
+    * [Cross validation](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#cross-validation)
+    * [Advice on applying kNN](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#cross-validation)
+* [Multi-class Support Vector Machine and Softmax Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#multi-class-support-vector-machine-and-softmax-classifier)
+    * [Linear Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#linear-classifier)
+    * [Differentiability](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#differentiability)
+    * [Cross entropy](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#cross-entropy)
+    * [Softmax function](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#softmax-function)
+    * [Regularization](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#regularization)
+* [Neural Networks](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#neural-networks)
+    * [Advice on training neural networks](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#advice-on-training-neural-networks)
+* [Implementation Details](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#implementation-details)
+    * [Vectorization](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#vectorization)
+    * [Matrix-Matrix multiply gradient](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#matrix-matrix-multiply-gradient)
+* [References](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#references)
+
+## kNN Classifier
 
 ### Decision boundary
 **kNN is not a linear classifier**. Decision boundaries of kNN are composed of different pieces of lines like shown below. Stated in a more formal way, different data will fall in different regions, and these regions can't be separated by a hyperplane.
@@ -22,7 +42,7 @@ For example, in 5-fold cross-validation, we would split the training data into 5
 
 ## Multi-class Support Vector Machine and Softmax Classifier
 
-### Linear Classifier
+### Linear classifier
 
 A linear classifier achieves this by making a classification decision based on the value of a linear combination of the characteristics. To train the linear classifier is to train the weights in linear combination. Unlike non-linear classifier like kNN, once we finish training, we can apply the weights on test data and leave the training data behind, which means the amount of training data won't influence inference time.
 
@@ -40,7 +60,7 @@ the SVM loss function is not strictly speaking differentiable at hinge point, wh
 
 ![](http://cs231n.github.io/assets/svmbowl.png)
 
-### Cross-Entropy
+### Cross entropy
 * Information: `I(x) = log(1/p(x))`. The more possible is something, the less information it contains
 * Entropy: `E(x) = sum(p(x) * I(x))`. The randomness of a system. The entropy is large if many impossible things happen, which indicates this system is random.
 * Cross Entropy: `H(p,q) = sum(p * I(q))`. It measures the expected entropy of predicted distribution q in true distribution p. Cross entropy is always bigger than original entropy of p, that's because predicted distribution introduces more randomness. And cross entropy loss is trying to penalize the randomness and make predicted distribution as close as true distribution.
@@ -107,7 +127,7 @@ dW /= num_train
 dW += 2 * reg * W
 ```
 
-### Matrix-Matrix multiply gradient
+### Matrix-matrix multiply gradient
 Example above is one special case of matrix-matrix multiply gradient. In [nerual_network.py](https://github.com/ECer23/cs231n.assignments/blob/master/assignment1/cs231n/classifiers/nerual_network.py), because in forward pass, it computes two matrix multiplications and we also need to compute matrix-matrix multiply gradient. Of course we can use math analysis methods like in SVM, but it's easier to analyze the dimensions. For scalar multiplication y = ax + b, dx = dy/a. When scalar becomes vector, we also want properties like that, but we found the matrix size is not consistent. So it's natural to think about "making a matrix".
 
 ```python
