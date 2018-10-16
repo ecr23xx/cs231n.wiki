@@ -56,10 +56,28 @@ There is one bug with the loss function we presented above. Suppose that we have
 
 On the other hand, generalized linear classifiers usually prefer smaller weights. That's because smaller weights means features' variation play a more important role in linear combination. If the weights are too big, the classification work is heavily based on weights instead of features, and when the features changed a little, the outcome might shift to a long distance. Or in other words, the variance of outcome becomes very large with big weights. Data loss function can only make sure the bias of outcome is small, and regularization can help make the variance small.
 
+## Neural Networks
+
+### Advice on training neural networks
+
+![](http://wx4.sinaimg.cn/large/0060lm7Tly1fwac27srjdj30hd0dsgmh.jpg)
+
+Looking at the visualizations above, we see that the loss is decreasing more or less linearly, which seems to suggest that the learning rate may be too low. Moreover, there is no gap between the training and validation accuracy, suggesting that the model we used has low capacity, and that we should increase its size. On the other hand, with a very large model we would expect to see more over-fitting, which would manifest itself as a very large gap between the training and validation accuracy.
+
+*Inline Question*: Now that you have trained a Neural Network classifier, you may find that your testing accuracy is much lower than the training accuracy. In what ways can we decrease this gap? Select all that apply.
+1. Train on a larger dataset.
+2. Add more hidden units.
+3. Increase the regularization strength.
+4. None of the above.
+
+*Your explanation:*
+1. Larger training sets can help reduce overfitting problems, provide more knowledge. While larger training sets mean it takes more time to train the neural network.
+2. More hidden units will increase the complexity of neural networks. But sometimes more complex doesn't always mean better because the network might be too complex, which leads to overfitting problems
+3. Suitable regularization strength will help reduce overfitting but if regularization is too strong, it might suppress the training of network and makes it difficult to converge, which also called under-fitting.
+
 ## Implementation Details
 
 ### Vectorization
-
 It's the most difficult part for me in assignment 1. Take [linear_svm.py](https://github.com/ECer23/cs231n.assignments/blob/master/assignment1/cs231n/classifiers/linear_svm.py)'s gradients computation as an example. In `svm_loss_naive`, we compute the gradients in iterative way. 
 
 ```python
@@ -88,6 +106,20 @@ dW += X.T.dot(false_class.astype(int))
 dW /= num_train
 dW += 2 * reg * W
 ```
+
+### Matrix-Matrix multiply gradient
+Example above is one special case of matrix-matrix multiply gradient. In [nerual_network.py](https://github.com/ECer23/cs231n.assignments/blob/master/assignment1/cs231n/classifiers/nerual_network.py), because in forward pass, it computes two matrix multiplications and we also need to compute matrix-matrix multiply gradient. Of course we can use math analysis methods like in SVM, but it's easier to analyze the dimensions. For scalar multiplication y = ax + b, dx = dy/a. When scalar becomes vector, we also want properties like that, but we found the matrix size is not consistent. So it's natural to think about "making a matrix".
+
+```python
+scores = hidden_out.dot(W2) + b2
+dhidden = dscores.dot(W2.T) / N
+dW2 = hidden_out.T.dot(dscores) / N
+db2 = np.sum(dscores, axis=0) / N
+```
+
+In the code above, scores' shape equals `[N, C]`, hidden outputs' shape equals `[N, H]` and W2's shape equals `[H, C]`. dW2's shape is the same as W2, so to make a matrix like that size, we only need to perform `dscores.dot(W2.T)`. But here is not the end of the story, in matrix multiplication, we compute gradients over all examples given so we also have to average over example size to get the correct gradients. And that's the easiest way to compute Matrix-Matrix multiply gradient!
+
+You might ask what does dscores mean. According to derivatives' chain rule, the end of the whole chain is y so dy = 1. And we use a softmax function to map scores to predicted labels y, so dscores comes from `dy/dscores`, and that's what we "back propagated" from softmax function.
 
 ## References
 
