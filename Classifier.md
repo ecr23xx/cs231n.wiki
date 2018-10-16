@@ -4,7 +4,7 @@
     * [Decision boundary](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#decision-boundary)
     * [L1 v.s. L2](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#l1-vs-l2)
     * [Cross validation](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#cross-validation)
-    * [Advice on applying kNN](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#https://github.com/ECer23/cs231n.assignments/wiki/Classifier#advice-on-applying-knn)
+    * [Advice on applying kNN](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#advice-on-applying-knn)
 * [Multi-class Support Vector Machine and Softmax Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#multi-class-support-vector-machine-and-softmax-classifier)
     * [Linear Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#linear-classifier)
     * [Differentiability](https://github.com/ECer23/cs231n.assignments/wiki/Classifier#differentiability)
