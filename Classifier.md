@@ -31,6 +31,8 @@ For example, in 5-fold cross-validation, we would split the training data into 5
 
 the SVM loss function is not strictly speaking differentiable at hinge point, where `s_j - s_{y_i} = delta`. When loss is around this point, the analytic gradient will approach infinity from both sides while the numerical gradient is zero. If we change the margin to a very big value, the gradient check will fail less.
 
+![](http://cs231n.github.io/assets/svmbowl.png)
+
 ## Softmax
 
 ### Cross-Entropy
