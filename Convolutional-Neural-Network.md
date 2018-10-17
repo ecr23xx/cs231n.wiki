@@ -16,7 +16,7 @@ The Convolutional layer is the core building block of a Convolutional Network th
 
 ![](http://cs231n.github.io/assets/cnn/depthcol.jpeg)
 
-**Parameter sharing**. Parameter sharing scheme is used in Convolutional Layers to control the number of parameters. 
+**Parameter sharing**. Parameter sharing scheme is used in Convolutional Layers to control the number of parameters. Parameter sharing scheme is used in Convolutional Layers to control the number of parameters. We assume that if one feature is useful to compute at some spatial position (x,y), then it should also be useful to compute at a different position (x2,y2). In other words, denoting a single 2-dimensional slice of depth as a depth slice, and weights for a depth slice are all the same.
 
 ## References
 
