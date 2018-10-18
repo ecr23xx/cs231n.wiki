@@ -18,6 +18,21 @@ The Convolutional layer is the core building block of a Convolutional Network th
 
 **Parameter sharing**. Parameter sharing scheme is used in Convolutional Layers to control the number of parameters. Parameter sharing scheme is used in Convolutional Layers to control the number of parameters. We assume that if one feature is useful to compute at some spatial position (x,y), then it should also be useful to compute at a different position (x2,y2). In other words, denoting a single 2-dimensional slice of depth as a depth slice, and weights for a depth slice are all the same.
 
+### Activation functions comparisons
+
+* **Sigmoid**
+    * (-) Sigmoids saturate and kill gradients. A very undesirable property of the sigmoid neuron is that when the neuron’s activation saturates at either tail of 0 or 1, the gradient at these regions is almost zero
+    * (-) Sigmoid outputs are not zero-centered. If inputs are not normalized, the gradients will always be positive or negative (like explained in image below)
+    ![](http://wx2.sinaimg.cn/large/0060lm7Tly1fwcdwu5ol2j30nm07ywfc.jpg)
+* **Tanh**
+* **ReLU**
+    * (+) It's linear, non-saturating so it's simple and fast
+    * (-) ReLU units can be fragile if the inputs are less than zero.
+* **Leaky ReLU**
+    * (+) Fix ReLU's problem when inputs are < 0. It also gives a very small activation when inputs are less than zero.
+
 ## References
 
 * [Convolutional Networks](http://cs231n.github.io/convolutional-networks/) from Stanford CS231n course notes
+* [Commonly used activation functions](http://cs231n.github.io/neural-networks-1/#actfun) from Stanford CS231n course notes
+* [Why are non zero-centered activation functions a problem in backpropagation?](https://stats.stackexchange.com/questions/237169/why-are-non-zero-centered-activation-functions-a-problem-in-backpropagation) from CrossValidated by dontloo
