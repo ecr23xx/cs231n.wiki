@@ -8,4 +8,5 @@ In general, I will finish every part of this assignments (again), and writing do
 
 ## Contents
 
-1. [Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier)
+* [1 - Classifier](https://github.com/ECer23/cs231n.assignments/wiki/Classifier) kNN, SVM, Softmax and basic Neural Network classifier.
+* [2 - Convolutional Neural Network](https://github.com/ECer23/cs231n.assignments/wiki/Convolutional-Neural-Network) ConvNets architecture design, fine tuning tips and vectorized implementation details.
