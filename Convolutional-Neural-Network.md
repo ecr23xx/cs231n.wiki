@@ -20,6 +20,8 @@ The Convolutional layer is the core building block of a Convolutional Network th
 
 ### Activation functions comparisons
 
+The general advice is to use ReLU or Leaky ReLU.
+
 * **Sigmoid**
     * (-) Sigmoids saturate and kill gradients. A very undesirable property of the sigmoid neuron is that when the neuron’s activation saturates at either tail of 0 or 1, the gradient at these regions is almost zero
     * (-) Sigmoid outputs are not zero-centered. If inputs are not normalized, the gradients will always be positive or negative (like explained in image below)
